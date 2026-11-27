@@ -82,3 +82,8 @@ input:focus{border-color:#9147ff}button{border:1px solid #3a3a40;background:#252
 .player-wrap{position:absolute;inset:0;overflow:hidden}
 .stream-card.fill{border:0;min-width:0;min-height:0}
 .stream-card.fill.selected{outline:2px solid #9147ff;outline-offset:-2px}
+
+/* Fill-screen fixes: no overlapping UI */
+.stream-card.fill .card-head{top:0;border-radius:0;border:0;background:rgba(18,18,20,.85)}
+.stream-card.fill .player-wrap{background:#000}
+.stream-card.fill > .resize-handle{display:none !important}

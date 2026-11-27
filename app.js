@@ -47,13 +47,15 @@ function chatWidth(){
   return panel.classList.contains("open")?panel.offsetWidth:0
 }
 
-// Scale a 16:9 player so it fully covers a w x h box (crops the overflow, no black bars).
+// Fit a 16:9 player inside a w x h box (letterbox, centered). Nothing is cropped, so Twitch's own
+// overlay (title, avatar, Subscribe, player controls) is never cut off or pushed under other tiles.
 function coverIframe(ifr,w,h){
   const R=16/9;
   let iw=w, ih=w/R;
-  if(ih<h){ih=h;iw=h*R}
+  if(ih>h){ih=h;iw=h*R}
+  iw=Math.floor(iw);ih=Math.floor(ih);
   ifr.style.width=iw+"px";ifr.style.height=ih+"px";
-  ifr.style.left=((w-iw)/2)+"px";ifr.style.top=((h-ih)/2)+"px"
+  ifr.style.left=Math.floor((w-iw)/2)+"px";ifr.style.top=Math.floor((h-ih)/2)+"px"
 }
 
 // Pick the number of rows that keeps the tiles closest to 16:9 (least cropping).
@@ -83,8 +85,7 @@ function fillScreenBoard(){
 
   const {parts,S}=bestRows(n,vw,vh);
 
-  // Tiles cover the whole area edge to edge. Each player is scaled up to cover its tile,
-  // so every pixel is video (the edges of the picture get cropped a little).
+  // Tiles fill the whole area edge to edge; each player is letterboxed inside its tile (no cropping).
   let idx=0, acc=0;
   parts.forEach(k=>{
     const y0=Math.round(vh*acc/S);
